@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hospital Chatbot</title>
+</head>
+<body>
+  <h2>Hospital Chatbot</h2>
+  <input type="text" id="userInput" placeholder="Ask about doctor availability...">
+  <button onclick="sendQuery()">Send</button>
+  <div id="chatOutput"></div>
+
+  <script>
+   async function sendQuery() {
+  const query = document.getElementById("userInput").value.toLowerCase();
+  console.log("User query:", query);
+
+  const res = await fetch("http://127.0.0.1:8000/doctors");
+  const doctors = await res.json();
+  console.log("Doctors data:", doctors.doctorsList);
+
+  //const doctor = doctors.find(d => query.includes(d.specialization.toLowerCase()));
+
+  doctors.doctorsList.forEach(d => {
+    console.log(`Checking doctor: ${d.Name}, Specialization: ${d.Specialization}`);
+  });
+
+
+  const matchedDoctors = doctors.doctorsList.filter(
+    d => query.includes(d.Specialization.toLowerCase())
+  );
+  console.log("Doctors data:", matchedDoctors);
+  let responseText = "Sorry, I couldn't understand.";
+
+  
+// Find the doctor with specialization "Nephrologist"
+
+  if (matchedDoctors)
+  {
+    responseText = `${matchedDoctors[0].Name} is available: ${matchedDoctors[0].OPD}`;
+    console.log(matchedDoctors.Name)
+  }
+
+  document.getElementById("chatOutput").innerText = responseText;
+}
+  </script>
+</body>
+</html>

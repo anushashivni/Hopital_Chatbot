@@ -1,0 +1,37 @@
+{
+
+"name": "Sunrise Hospital",
+"location": "Secunderabad",
+"Hours": "6am to 10pm",
+
+"doctorsList": [
+{
+    "id": "1",
+"Name": "Geeth",
+"OPD" : "8am to 1pm",
+"Specialization" : "Gynaecologist",
+"Fee" : "1200"
+},
+{
+    "id": "2",
+"Name" : "Partha",
+"OPD" : "5pm to 8pm",
+"Specialization" : "Nephrologist",
+"Fee" : "2000"
+},
+{
+    "id": "3",
+"Name" : "Sumnath",
+"OPD" : "8am to 6pm",
+"Specialization" : "Opthomologist",
+"Fee" : "300"
+},
+{
+    "id": "4",
+"Name" : "Manohar",
+"OPD" : "1pm to 3pm",
+"Specialization" : "Urologist",
+"Fee" : "500"
+}
+]	
+}
